@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>语指事成 · 全天候跨端个人智能助手</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #fbfdff; color: #173156;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+  }
+  .hero {
+    padding: 46px 20px 32px; text-align: center;
+    background:
+      radial-gradient(ellipse 75% 58% at 50% 0%, rgba(155, 208, 247, 0.42), transparent 72%),
+      #fbfdff;
+    border-bottom: 1px solid rgba(23,49,86,0.08);
+  }
+  .logo-badge {
+    display: inline-flex; width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(145deg, #2d8fd8 0%, #173156 100%);
+    color: #fff; font-size: 22px; font-weight: 700; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px -8px rgba(45,143,216,0.45); margin-bottom: 12px;
+  }
+  h1 { margin: 0; font-size: 32px; font-weight: 720; letter-spacing: -0.02em; }
+  .sub { font-size: 15px; color: #2d8fd8; font-weight: 600; margin-top: 5px; }
+  .desc { max-width: 660px; margin: 12px auto 0; font-size: 14.5px; color: #486284; }
+  .team-pills { display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .pill { font-size: 12.5px; padding: 5px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(23,49,86,0.12); color: #173156; }
+  .pill.link { background: #173156; color: #fff; border-color: #173156; text-decoration: none; }
+  main { max-width: 1040px; margin: 0 auto; padding: 30px 16px 64px; }
+  section { margin-bottom: 38px; }
+  .sec-title { display: flex; align-items: baseline; gap: 9px; margin-bottom: 14px; }
+  .sec-title h2 { margin: 0; font-size: 20px; font-weight: 700; }
+  .sec-title span { font-size: 10.5px; letter-spacing: 0.14em; color: #6c839e; text-transform: uppercase; }
+  .card {
+    background: #fff; border: 1px solid rgba(23,49,86,0.1); border-radius: 16px;
+    padding: 15px; box-shadow: 0 8px 24px -16px rgba(23,49,86,0.14);
+  }
+  .arch img { width: 100%; border-radius: 10px; display: block; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .feat h3 { margin: 0 0 5px; font-size: 15px; color: #173156; }
+  .feat p { margin: 0; font-size: 13px; color: #4e6682; }
+  .shot { background: #fff; border: 1px solid rgba(23,49,86,0.1); border-radius: 14px; padding: 9px; margin: 0; }
+  .shot img { width: 100%; border-radius: 9px; display: block; border: 1px solid rgba(23,49,86,0.06); }
+  .shot figcaption { margin-top: 8px; font-size: 12.5px; color: #4e6682; }
+  .shot figcaption strong { color: #173156; display: block; margin-bottom: 2px; font-size: 13.5px; }
+  .roadmap { background: linear-gradient(180deg, #f3f9ff 0%, #ffffff 100%); border: 1px solid rgba(45,143,216,0.28); border-radius: 16px; padding: 18px 20px; }
+  .roadmap ul { margin: 6px 0 0; padding-left: 18px; color: #486284; font-size: 13.5px; }
+  .roadmap li { margin-bottom: 6px; }
+  footer { text-align: center; font-size: 12.5px; color: #647b96; border-top: 1px solid rgba(23,49,86,0.08); padding: 20px 16px 34px; }
+  @media (max-width: 720px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="logo-badge">语</div>
+    <h1>语指事成 · Zivora</h1>
+    <div class="sub">全天候 · 跨端个人智能助手</div>
+    <p class="desc">打通手机、个人电脑与云服务器：说一句话发起任务，智能体自主拆解并调用真实工具，过程透明可见，关键环节由人确认，结果同步回到掌心。</p>
+    <div class="team-pills">
+      <span class="pill">翁浩铭 · 马泽群 · 陈孟麟</span>
+      <a class="pill link" href="https://github.com/haomingweng3-eng/phone-work/tree/feat/grok-cards-and-fixes" target="_blank" rel="noopener">查看开源代码</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="sec-title"><h2>三端协同技术架构</h2><span>Architecture</span></div>
+      <div class="card arch">
+        <img src="03-arch.png" alt="三端协同技术架构图" />
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title"><h2>核心特色与亮点</h2><span>Highlights</span></div>
+      <div class="grid-3">
+        <div class="card feat"><h3>跨端协同与本地文件桥</h3><p>手机在外发指令，pc_bridge 拉取电脑本地文件至云端加工并回传手机。</p></div>
+        <div class="card feat"><h3>长期记忆与偏好复用</h3><p>A 对话说过的时间习惯与出行偏好，新开 B 对话自动记得并主动提醒。</p></div>
+        <div class="card feat"><h3>原生交互卡片矩阵</h3><p>天气、酒店、航班、12306 高铁、实价商品、消费拆分、周日程冲突与邮件草稿卡。</p></div>
+        <div class="card feat"><h3>原创海洋 IP 与模板市场</h3><p>16+ 原创海洋角色 + 8 种实时动作姿态，与 15 套能力模板完全解耦。</p></div>
+        <div class="card feat"><h3>群聊协作与连接应用</h3><p>支持多伙伴分工群聊，已接入 Mac 应用、网页邮箱、12306、Trip.com 等生态。</p></div>
+        <div class="card feat"><h3>密码管理箱与安全边界</h3><p>1Password 安全盲填、Token 鉴权、SSRF 拦截、敏感操作强制人工确认。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title"><h2>100% 真实软件运行截图</h2><span>Real Captures</span></div>
+      <div class="grid-2">
+        <figure class="shot"><img src="08-ocean-ip.jpg" alt="原创海洋 IP 创建器" /><figcaption><strong>原创海洋 IP 创建器</strong>16+ 角色 · 身体/眼睛配色 · 表情与动作定制</figcaption></figure>
+        <figure class="shot"><img src="19-templates.png" alt="模板市场" /><figcaption><strong>15 套模板市场（外观与能力解耦）</strong>科研、日程、比价、出行伙伴一键克隆复用</figcaption></figure>
+        <figure class="shot"><img src="17-mem-mobile.png" alt="长期记忆跨对话复用-手机端" /><figcaption><strong>长期记忆跨对话复用（手机端）</strong>从历史对话归纳出行偏好，在新场景主动采用</figcaption></figure>
+        <figure class="shot"><img src="18-mem-desktop.png" alt="长期记忆跨对话复用-电脑端" /><figcaption><strong>长期记忆跨对话复用（电脑端同步）</strong>双端实时看到同一个结果与偏好依据</figcaption></figure>
+        <figure class="shot"><img src="20-schedule.png" alt="真实周日程卡" /><figcaption><strong>原生内嵌周日程卡</strong>自动识别重复课表与时间冲突</figcaption></figure>
+        <figure class="shot"><img src="16-apps-vault.jpg" alt="连接应用与密码管理器" /><figcaption><strong>连接应用与密码管理箱</strong>Mac 原生应用、1Password 安全盲填、9 项已连接工具</figcaption></figure>
+        <figure class="shot"><img src="09-weather.jpg" alt="原生天气卡" /><figcaption><strong>原生天气卡</strong>实时温度、逐小时变化与多日降水概率预警</figcaption></figure>
+        <figure class="shot"><img src="10-hotels.jpg" alt="原生酒店对比卡" /><figcaption><strong>原生酒店对比卡</strong>真实酒店照片、含税报价、评分横向对比</figcaption></figure>
+        <figure class="shot"><img src="12-flights.jpg" alt="原生航班对比卡" /><figcaption><strong>原生航班对比卡</strong>直飞时刻、航司标识、低价高亮与预订跳转</figcaption></figure>
+        <figure class="shot"><img src="13-flights-days.jpg" alt="多日航班价格对比" /><figcaption><strong>多日航班最低价对比</strong>自动汇总跨日期低价，辅助改期决策</figcaption></figure>
+        <figure class="shot"><img src="14-shopping.jpg" alt="苏宁实价商品卡" /><figcaption><strong>实价商品卡（零风控 + 诚实纠偏）</strong>苏宁实价主图；型号不存在时主动提示，绝不瞎编</figcaption></figure>
+        <figure class="shot"><img src="11-live-status.jpg" alt="实时执行状态与中断" /><figcaption><strong>海洋 IP 实时执行状态与中断控制</strong>显示当前动作与海豚动画，支持随时点击「停止」</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title"><h2>工程难题与适老化展望</h2><span>Engineering &amp; Roadmap</span></div>
+      <div class="roadmap">
+        <ul>
+          <li><strong>避开机房 IP 风控</strong>：购物对比直连真实在售接口，零验证码拿真价真图；强登录页面保留现场交由本机/手机人工接管。</li>
+          <li><strong>低打扰主动智能</strong>：后台例行巡检采用 <code>[quiet]</code> 静默策略（无变化不打扰）；支持 <code>Pages 2.0</code> 持久化活页面。</li>
+          <li><strong>适老化技能录制（下一步）</strong>：依托现有 <code>skills</code> 录制表与草稿卡机制，借鉴「确定性宏回放 + 大模型异常接管」思路——家人演示一次<strong>打开医保码 / 辅助挂号</strong>，老人一句话即可触发，付款与身份核验自动停下大字提醒。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>语指事成 · Zivora ｜ 翁浩铭 · 马泽群 · 陈孟麟 ｜ AI 应用实践结题展示</footer>
+</body>
+</html>
