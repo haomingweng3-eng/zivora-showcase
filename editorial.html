@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>语指事成 · Zivora — 全天候跨端个人智能助手</title>
+<style>
+  :root {
+    --ink: #102b4e;
+    --ink-soft: #435f7e;
+    --ink-muted: #6e87a1;
+    --ocean: #1b83cc;
+    --ocean-deep: #0f5f9e;
+    --ocean-soft: #e9f5fe;
+    --line: rgba(16, 43, 78, 0.085);
+    --line-strong: rgba(27, 131, 204, 0.22);
+    --canvas: #f8fbfe;
+    --surface: #ffffff;
+    --dark-bezel: #11161f;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --shadow-soft: 0 18px 42px -26px rgba(16, 43, 78, 0.22), 0 4px 12px -6px rgba(16, 43, 78, 0.07);
+    --shadow-hover: 0 24px 52px -24px rgba(16, 80, 140, 0.30), 0 6px 16px -6px rgba(16, 43, 78, 0.10);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Display", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #dff3ff 0%, #f4faff 58%, var(--canvas) 100%);
+    padding: 40px 20px 44px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 150px;
+    background: url("wave-top.jpg") top center / cover no-repeat;
+    opacity: 0.42;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ocean-deep);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(27, 131, 204, 0.22);
+    padding: 5px 12px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3ec4f0, var(--ocean));
+  }
+  .hero h1 {
+    margin: 16px 0 12px;
+    font-size: clamp(30px, 4.2vw, 44px);
+    font-weight: 760;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    color: var(--ink);
+  }
+  .hero h1 span {
+    background: linear-gradient(120deg, #0d6bb5 0%, #2aa8e6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-lead {
+    margin: 0 0 22px;
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #173a68 0%, #1668b3 100%);
+    color: #fff;
+    box-shadow: 0 10px 24px -10px rgba(22, 104, 179, 0.55);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(22, 104, 179, 0.65); }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink);
+    border: 1px solid rgba(16, 43, 78, 0.14);
+  }
+  .btn-ghost:hover { background: #fff; border-color: rgba(27, 131, 204, 0.35); }
+  .team-line {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .team-line strong { color: var(--ink-soft); font-weight: 600; }
+
+  .hero-visual {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 28px 60px -28px rgba(15, 78, 138, 0.38), 0 0 0 1px rgba(255,255,255,0.85);
+  }
+  .hero-visual img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ── Sticky Nav ── */
+  .subnav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(248, 251, 254, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .subnav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .subnav-inner::-webkit-scrollbar { display: none; }
+  .subnav a {
+    flex: 0 0 auto;
+    padding: 13px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.16s, border-color 0.16s;
+  }
+  .subnav a:hover { color: var(--ocean-deep); border-bottom-color: var(--ocean); }
+
+  /* ── Main Container & Sections ── */
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 44px 20px 72px;
+  }
+  section {
+    margin-bottom: 64px;
+    scroll-margin-top: 64px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .sec-title::before {
+    content: "";
+    width: 6px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #39c3ef 0%, #0f68c2 100%);
+    flex-shrink: 0;
+  }
+  .sec-title h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 720;
+    letter-spacing: -0.015em;
+  }
+  .sec-sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .sec-intro {
+    margin: -10px 0 22px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    max-width: 720px;
+  }
+
+  /* ── Architecture ── */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .flow-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    box-shadow: 0 6px 20px -16px rgba(16, 43, 78, 0.16);
+  }
+  .flow-card.center {
+    background: linear-gradient(155deg, #e7f6ff 0%, #f6fbff 100%);
+    border-color: var(--line-strong);
+  }
+  .flow-card h3 {
+    margin: 0 0 3px;
+    font-size: 16.5px;
+    font-weight: 700;
+  }
+  .flow-tag {
+    font-size: 11.5px;
+    color: var(--ocean-deep);
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .flow-card ul {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .flow-card li { margin-bottom: 4px; }
+
+  .arch-details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    box-shadow: var(--shadow-soft);
+  }
+  .arch-details img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  /* ── Capability Pills Grid ── */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .cap {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px 18px 16px;
+    transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
+  }
+  .cap:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+  .cap-kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ocean-deep);
+    background: var(--ocean-soft);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .cap h3 {
+    margin: 0 0 6px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .cap p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* ── Editorial Shot Cards (Click to Zoom) ── */
+  .shot-card {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .shot-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--line-strong);
+  }
+  .shot-media {
+    position: relative;
+    overflow: hidden;
+    background: #f1f5fa;
+    cursor: zoom-in;
+  }
+  .shot-media.dark {
+    background: var(--dark-bezel);
+    padding: 12px;
+  }
+  .shot-media.dark img {
+    border-radius: 10px;
+  }
+  .shot-media.light-pad {
+    background: #eef4fa;
+    padding: 10px;
+  }
+  .shot-media.light-pad img {
+    border-radius: 10px;
+    box-shadow: 0 8px 20px -12px rgba(16, 43, 78, 0.2);
+  }
+  .shot-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.28s ease;
+  }
+  .shot-card:hover .shot-media img {
+    transform: scale(1.02);
+  }
+  .zoom-hint {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(16, 43, 78, 0.72);
+    backdrop-filter: blur(6px);
+    padding: 3px 9px;
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .shot-card:hover .zoom-hint { opacity: 1; transform: translateY(0); }
+  .shot-cap {
+    padding: 14px 16px 15px;
+    border-top: 1px solid rgba(16, 43, 78, 0.05);
+  }
+  .shot-cap strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .shot-cap span {
+    display: block;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.48;
+  }
+
+  /* ── Aspect Ratios & Asymmetric Editorial Layouts ── */
+  .grid-2-even {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .grid-2-even .shot-media { aspect-ratio: 4 / 3; }
+
+  .bento-2-3 {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .bento-2-3 .shot-media { aspect-ratio: 16 / 11; }
+
+  .pair-ip-market {
+    display: grid;
+    grid-template-columns: 1fr 1.18fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .pair-ip-market .shot-media {
+    height: 360px;
+  }
+
+  /* Cross-device Phone + Desktop pairing (zero wasted whitespace!) */
+  .device-pair {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 22px;
+    align-items: stretch;
+    background: linear-gradient(135deg, #0f1722 0%, #162234 100%);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 28px 56px -28px rgba(10, 26, 48, 0.45);
+  }
+  .device-frame {
+    position: relative;
+    cursor: zoom-in;
+    display: flex;
+    flex-direction: column;
+  }
+  .phone-shell {
+    background: #0a0d12;
+    border-radius: 28px;
+    padding: 9px;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 18px 36px -14px rgba(0,0,0,0.6);
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+  }
+  .phone-shell img {
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    object-position: center 22%;
+    border-radius: 20px;
+    display: block;
+  }
+  .desktop-shell {
+    background: #0c1017;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.14);
+    overflow: hidden;
+    box-shadow: 0 18px 36px -14px rgba(0,0,0,0.55);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .desktop-bar {
+    height: 28px;
+    background: rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .desktop-bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: block;
+    background: rgba(255,255,255,0.22);
+  }
+  .desktop-shell img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    object-position: left top;
+    display: block;
+  }
+  .device-cap {
+    margin-top: 10px;
+    color: rgba(255,255,255,0.88);
+    font-size: 13px;
+  }
+  .device-cap strong { display: block; color: #fff; font-size: 14px; }
+  .device-cap span { color: rgba(215, 232, 250, 0.72); font-size: 12.5px; }
+
+  /* ── 4-Up Travel Strip ── */
+  .travel-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .travel-strip .shot-media { aspect-ratio: 4 / 3; }
+
+  /* ── 3-Up Autonomy Row ── */
+  .autonomy-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .autonomy-row .shot-media { aspect-ratio: 16 / 11; }
+
+  /* ── Video Demo Split (NO ugly black widescreen bars!) ── */
+  .demo-split {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 36px;
+    align-items: center;
+    background: linear-gradient(140deg, #ffffff 0%, #eff7fd 100%);
+    border: 1px solid var(--line-strong);
+    border-radius: 26px;
+    padding: 30px 34px;
+    box-shadow: var(--shadow-soft);
+  }
+  .phone-video {
+    background: #0d131c;
+    border-radius: 32px;
+    padding: 10px;
+    border: 1px solid rgba(16, 43, 78, 0.16);
+    box-shadow: 0 24px 48px -20px rgba(16, 43, 78, 0.42);
+  }
+  .phone-video video {
+    width: 100%;
+    aspect-ratio: 592 / 1280;
+    border-radius: 23px;
+    display: block;
+    background: #0d131c;
+  }
+  .demo-copy h3 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 720;
+    letter-spacing: -0.02em;
+  }
+  .demo-copy p {
+    margin: 0 0 20px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .step-list {
+    display: grid;
+    gap: 12px;
+  }
+  .step-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.82);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .step-num {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--ocean-soft);
+    color: var(--ocean-deep);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-item strong { display: block; font-size: 14px; color: var(--ink); }
+  .step-item span { font-size: 12.5px; color: var(--ink-soft); }
+
+  /* ── Roadmap ── */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .roadmap-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: 0 8px 24px -18px rgba(16, 43, 78, 0.16);
+  }
+  .roadmap-card h3 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    color: var(--ink);
+  }
+  .roadmap-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.62;
+  }
+  code {
+    background: var(--ocean-soft);
+    color: var(--ocean-deep);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-family: "SF Mono", Menlo, monospace;
+  }
+
+  /* ── Footer ── */
+  footer {
+    position: relative;
+    overflow: hidden;
+    padding: 36px 20px 44px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(180deg, #1b7bc4 0%, #104985 100%);
+  }
+  footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("wave-bottom.jpg") bottom center / cover no-repeat;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .footer-inner {
+    position: relative;
+    max-width: 1120px;
+    margin: 0 auto;
+    font-size: 13.5px;
+  }
+  .footer-inner a {
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+    margin-left: 12px;
+  }
+
+  /* ── Lightbox Dialog ── */
+  dialog#lightbox {
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    background: #0c121a;
+    max-width: min(94vw, 1280px);
+    max-height: 92vh;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+  dialog#lightbox::backdrop {
+    background: rgba(9, 20, 36, 0.78);
+    backdrop-filter: blur(6px);
+  }
+  .lb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    font-size: 13.5px;
+  }
+  .lb-close {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .lb-img-wrap {
+    max-height: calc(92vh - 52px);
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0c121a;
+    padding: 10px;
+  }
+  .lb-img-wrap img {
+    max-width: 100%;
+    max-height: calc(90vh - 72px);
+    display: block;
+    border-radius: 8px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .hero-inner, .demo-split, .device-pair, .pair-ip-market, .bento-2-3, .flow-grid {
+      grid-template-columns: 1fr;
+    }
+    .cap-grid, .autonomy-row, .roadmap-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .travel-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .phone-video { max-width: 300px; margin: 0 auto; }
+    .phone-shell img { height: 420px; object-fit: contain; background: #0a0d12; }
+    .desktop-shell img { height: auto; aspect-ratio: 16 / 10; }
+    .pair-ip-market .shot-media { height: auto; aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 580px) {
+    .cap-grid, .grid-2-even, .autonomy-row, .roadmap-grid {
+      grid-template-columns: 1fr;
+    }
+    .sec-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .device-pair, .demo-split { padding: 18px; }
+  }
+</style>
+</head>
+<body id="top">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">AI 应用实践 · 结题展示</span>
+        <h1><span>语指事成</span> · Zivora<br>全天候跨端个人智能助手</h1>
+        <p class="hero-lead">打通手机、个人电脑与云服务器：说一句话发起任务，智能体自主拆解并调用真实工具，过程透明可见，关键环节由人确认，结果同步回到掌心。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">观看实机演示</a>
+          <a class="btn btn-ghost" href="https://github.com/haomingweng3-eng/phone-work/tree/feat/grok-cards-and-fixes" target="_blank" rel="noopener">查看开源代码</a>
+        </div>
+        <div class="team-line">成员：<strong>翁浩铭 · 马泽群 · 陈孟麟</strong> ｜ 点击任意截图可放大查看完整原图</div>
+      </div>
+      <div class="hero-visual">
+        <img src="cover.jpg" alt="语指事成 封面视觉与原创海洋伙伴" />
+      </div>
+    </div>
+  </header>
+
+  <nav class="subnav">
+    <div class="subnav-inner">
+      <a href="#arch">三端架构</a>
+      <a href="#features">核心特色</a>
+      <a href="#demo">实拍演示</a>
+      <a href="#cards">交互卡片</a>
+      <a href="#travel">出行规划</a>
+      <a href="#ip">伙伴与记忆</a>
+      <a href="#auto">主动与生态</a>
+      <a href="#roadmap">工程与展望</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- 1. Architecture -->
+    <section id="arch">
+      <div class="sec-head">
+        <div class="sec-title"><h2>三端协同技术架构</h2></div>
+        <p class="sec-sub">手机发起 · 云端执行 · 电脑复核</p>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-card">
+          <h3>手机端</h3>
+          <span class="flow-tag">Android · React + Capacitor</span>
+          <ul>
+            <li>语音或文字随时发起任务</li>
+            <li>调用课表、系统闹钟与通知</li>
+            <li>查看进度，随时停止或确认</li>
+          </ul>
+        </div>
+        <div class="flow-card center">
+          <h3>云端智能体</h3>
+          <span class="flow-tag">FastAPI · Agent Planner</span>
+          <ul>
+            <li>大模型拆解任务并选择真实工具</li>
+            <li>调度浏览器、邮箱、日历与巡检</li>
+            <li>保存长期记忆、Pages 2.0 活页面</li>
+          </ul>
+        </div>
+        <div class="flow-card">
+          <h3>个人电脑端</h3>
+          <span class="flow-tag">桌面 Web · pc_bridge</span>
+          <ul>
+            <li>按授权读取与回传本地文件</li>
+            <li>双端同步查看执行记录与结果</li>
+            <li>强登录页人工接管，复核交付</li>
+          </ul>
+        </div>
+      </div>
+      <div class="arch-details">
+        <img src="03-arch.png" alt="三端协同技术架构图" data-zoom data-title="三端协同技术架构图" />
+      </div>
+    </section>
+
+    <!-- 2. Core Features -->
+    <section id="features">
+      <div class="sec-head">
+        <div class="sec-title"><h2>核心特色与亮点</h2></div>
+        <p class="sec-sub">12 项真实落地能力</p>
+      </div>
+      <div class="cap-grid">
+        <div class="cap"><span class="cap-kicker">跨端</span><h3>手机↔电脑直传与指令</h3><p>无需坐在电脑前，手机可直接给电脑下指令，并通过 <code>pc_bridge</code> 双向传输文件。</p></div>
+        <div class="cap"><span class="cap-kicker">记忆</span><h3>跨对话长期记忆</h3><p>A 对话说过的时间习惯与出行偏好，新开 B 对话自动记得并主动提醒冲突。</p></div>
+        <div class="cap"><span class="cap-kicker">界面</span><h3>原生交互卡片矩阵</h3><p>周日程冲突、邮件草稿审批、消费拆分、天气、酒店、航班、12306 与实价商品卡。</p></div>
+        <div class="cap"><span class="cap-kicker">IP</span><h3>原创海洋角色解耦</h3><p>16+ 原创海洋生物外观、配色与动作，与 15 套任务模板能力完全解耦。</p></div>
+        <div class="cap"><span class="cap-kicker">协作</span><h3>多伙伴协作与检索</h3><p>不同职责伙伴分工合作，可直接读取其他伙伴的历史记录、论文页与巡检结果。</p></div>
+        <div class="cap"><span class="cap-kicker">安全</span><h3>密码箱与权限边界</h3><p>1Password 安全盲填、Token 鉴权、SSRF 拦截、敏感操作发送前强制人工确认。</p></div>
+        <div class="cap"><span class="cap-kicker">长驻</span><h3>Pages 2.0 活页面</h3><p>固定访问链接、版本历史、待办勾选与定时刷新，成果不是一次性聊天记录。</p></div>
+        <div class="cap"><span class="cap-kicker">低打扰</span><h3>[quiet] 静默巡检</h3><p>定期监控网页与日程变化，无变动保持静默，只在真正有变化时提醒。</p></div>
+        <div class="cap"><span class="cap-kicker">主动</span><h3>Automation Scout</h3><p>根据最近对话和日程主动识别重复事务，提出触发频率与静默策略建议。</p></div>
+        <div class="cap"><span class="cap-kicker">复用</span><h3>Skills 示教与模板</h3><p>支持浏览器多步示教录制、参数槽位与草稿卡片，为后续适老化操作复用打底。</p></div>
+        <div class="cap"><span class="cap-kicker">透明</span><h3>动态中文步骤标签</h3><p>执行时实时展示中文动作而非裸函数名，回复后自动提供快捷下一步胶囊。</p></div>
+        <div class="cap"><span class="cap-kicker">诚实</span><h3>零风控实价与纠偏</h3><p>直连真实在售接口获取报价与主图；搜不到指定型号时主动说明，绝不瞎编。</p></div>
+      </div>
+    </section>
+
+    <!-- 3. Live Video Demo (Portrait phone frame - zero letterboxing!) -->
+    <section id="demo">
+      <div class="sec-head">
+        <div class="sec-title"><h2>实拍演示：手机与电脑直传文件</h2></div>
+        <p class="sec-sub">1 分 31 秒真机录屏</p>
+      </div>
+      <div class="demo-split">
+        <div class="phone-video">
+          <video src="demo-sync.mp4" poster="demo-poster.jpg" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="demo-copy">
+          <h3>人在外面，也能直接调用家里电脑</h3>
+          <p>这段未加速真机录屏演示了手机端如何直接向个人电脑下达指令，把文件拉取到云端处理，并把结果同步回传手机。</p>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div><strong>手机发起远程指令</strong><span>直接用自然语言说明要查什么、处理哪份本地文件。</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div><strong>pc_bridge 安全桥接</strong><span>电脑端按授权读取并上传文件，执行过程双端可见。</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div><strong>成果回传掌心</strong><span>生成的结果同步回到手机与电脑，随时查看或继续追问。</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Native Interactive Cards -->
+    <section id="cards">
+      <div class="sec-head">
+        <div class="sec-title"><h2>原生交互卡片</h2></div>
+        <p class="sec-sub">100% 真实运行截图</p>
+      </div>
+      <p class="sec-intro">把结构化信息直接变成可筛选、可核对、可审批的卡片，而不是堆一大段文字。</p>
+      <div class="grid-2-even">
+        <figure class="shot-card">
+          <div class="shot-media light-pad">
+            <img src="20-real-schedule.jpg" alt="真实周日程冲突卡" style="object-position: left center;" data-zoom data-title="原生内嵌周日程卡（实测）" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <figcaption class="shot-cap">
+            <strong>原生周日程卡（自动检出冲突）</strong>
+            <span>支持全部 / 一–日筛选，准确标出周一「计算机图形学」与「组会汇报」重叠 40 分钟。</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-media light-pad">
+            <img src="21-real-email.jpg" alt="真实邮件草稿审批卡" style="object-position: left top;" data-zoom data-title="原生邮件草稿审批卡（实测）" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <figcaption class="shot-cap">
+            <strong>邮件草稿审批卡（确认前不发送）</strong>
+            <span>发件人、收件人、抄送与正文完整呈现，支持先修改措辞与署名，再手动确认发送。</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-media light-pad">
+            <img src="22-real-spending.jpg" alt="真实消费拆分卡" style="object-position: center bottom;" data-zoom data-title="原生消费拆分卡（实测）" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <figcaption class="shot-cap">
+            <strong>消费拆分环形图卡</strong>
+            <span>本周总支出 ¥643.00 自动按餐饮 / 交通 / 其他归类，一眼突出占比最大项（65%）。</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-media light-pad">
+            <img src="14-shopping.jpg" alt="苏宁实价商品卡" style="object-position: left top;" data-zoom data-title="实价商品卡（零风控 + 诚实纠偏）" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <figcaption class="shot-cap">
+            <strong>实价商品卡（诚实纠偏不瞎编）</strong>
+            <span>直连苏宁在售接口拿真实报价与商品图；不存在指定品牌型号时明确提示用户核对。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. Travel 4-Up Strip -->
+    <section id="travel">
+      <div class="sec-head">
+        <div class="sec-title"><h2>场景合集：周末出行一键规划</h2></div>
+        <p class="sec-sub">天气 · 酒店 · 航班 · 跨日比价</p>
+      </div>
+      <div class="travel-strip">
+        <figure class="shot-card">
+          <div class="shot-media">
+            <img src="09-weather.jpg" alt="原生天气卡" style="object-position: left center;" data-zoom data-title="原生天气卡" />
+            <span class="zoom-hint">放大</span>
+          </div>
+          <figcaption class="shot-cap"><strong>实时天气卡</strong><span>逐小时温度与降水概率</span></figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-media">
+            <img src="10-hotels.jpg" alt="原生酒店对比卡" style="object-position: left top;" data-zoom data-title="原生酒店对比卡" />
+            <span class="zoom-hint">放大</span>
+          </div>
+          <figcaption class="shot-cap"><strong>酒店横向对比</strong><span>实拍图、评分与含税价</span></figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-media">
+            <img src="12-flights.jpg" alt="原生航班对比卡" style="object-position: left center;" data-zoom data-title="原生航班对比卡" />
+            <span class="zoom-hint">放大</span>
+          </div>
+          <figcaption class="shot-cap"><strong>直飞航班卡</strong><span>时刻、航司与低价高亮</span></figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-media">
+            <img src="13-flights-days.jpg" alt="多日航班最低价对比" style="object-position: left center;" data-zoom data-title="多日航班最低价对比" />
+            <span class="zoom-hint">放大</span>
+          </div>
+          <figcaption class="shot-cap"><strong>跨日最低价</strong><span>辅助改期与预算拆分</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. Ocean IP, Templates & Cross-Device Memory -->
+    <section id="ip">
+      <div class="sec-head">
+        <div class="sec-title"><h2>海洋伙伴、模板市场与长期记忆</h2></div>
+        <p class="sec-sub">外观与技能解耦 · 双端记忆同步</p>
+      </div>
+      <div class="pair-ip-market" style="margin-bottom:20px;">
+        <figure class="shot-card">
+          <div class="shot-media light-pad">
+            <img src="08-ocean-ip.jpg" alt="原创海洋 IP 创建器" style="object-position: center center;" data-zoom data-title="原创海洋 IP 创建器" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <figcaption class="shot-cap">
+            <strong>原创海洋 IP 创建器</strong>
+            <span>16+ 角色 · 身体 / 眼睛配色 · 表情与实时动作自定义。</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-media dark">
+            <img src="19-templates.png" alt="15 套模板市场" style="object-position: center top;" data-zoom data-title="15 套模板市场（深色界面）" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <figcaption class="shot-cap">
+            <strong>15 套能力模板市场</strong>
+            <span>角色外观与技能完全解耦，科研、日程、比价、出行伙伴一键克隆。</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Intentional dark showcase device pair (Mobile + Desktop) -->
+      <div class="device-pair">
+        <div class="device-frame">
+          <div class="phone-shell">
+            <img src="17-mem-mobile.png" alt="长期记忆跨对话复用-手机端" data-zoom data-title="长期记忆跨对话复用（手机端）" />
+          </div>
+          <div class="device-cap">
+            <strong>手机端 · 归纳个人偏好</strong>
+            <span>新开对话自动调用历史出行习惯，不用重复交代。</span>
+          </div>
+        </div>
+        <div class="device-frame">
+          <div class="desktop-shell">
+            <div class="desktop-bar"><i></i><i></i><i></i></div>
+            <img src="18-mem-desktop.png" alt="长期记忆跨对话复用-电脑端" data-zoom data-title="长期记忆跨对话复用（电脑端同步）" />
+          </div>
+          <div class="device-cap">
+            <strong>电脑端 · 实时同步同一记忆</strong>
+            <span>手机与电脑看到完全相同的对话、偏好依据与推荐结论。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Autonomy & Connected Ecosystem -->
+    <section id="auto">
+      <div class="sec-head">
+        <div class="sec-title"><h2>主动智能、协作与连接生态</h2></div>
+        <p class="sec-sub">持续跟进 · 严守只读边界</p>
+      </div>
+      <div class="autonomy-row" style="margin-bottom:18px;">
+        <figure class="shot-card">
+          <div class="shot-media">
+            <img src="23-real-scout-pages.jpg" alt="Automation Scout 主动发现" style="object-position: left center;" data-zoom data-title="Automation Scout 主动发现与 Pages 2.0" />
+            <span class="zoom-hint">放大</span>
+          </div>
+          <figcaption class="shot-cap"><strong>Automation Scout 主动建议</strong><span>结合日程与待办提出定时检查建议，无冲突静默不打扰。</span></figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-media">
+            <img src="24-real-multi-bot.jpg" alt="跨伙伴协作与检索" style="object-position: left center;" data-zoom data-title="多伙伴协作与跨会话检索" />
+            <span class="zoom-hint">放大</span>
+          </div>
+          <figcaption class="shot-cap"><strong>多伙伴跨会话检索</strong><span>旅游助手直接找回科研伙伴跟踪的两篇论文与活页面。</span></figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-media">
+            <img src="25-real-routine.jpg" alt="例行任务主动巡检" style="object-position: left center;" data-zoom data-title="例行任务主动巡检" />
+            <span class="zoom-hint">放大</span>
+          </div>
+          <figcaption class="shot-cap"><strong>例行复查与权限边界</strong><span>定时核验 arXiv 与 GitHub；只读权限下严守不改动原文。</span></figcaption>
+        </figure>
+      </div>
+      <div class="autonomy-row">
+        <figure class="shot-card">
+          <div class="shot-media">
+            <img src="15-apps-grid.jpg" alt="9 大已连接应用" style="object-position: left top;" data-zoom data-title="9 大已连接应用生态" />
+            <span class="zoom-hint">放大</span>
+          </div>
+          <figcaption class="shot-cap"><strong>9 项已连接应用生态</strong><span>浏览器、日历、邮箱、巡检、文件解析、12306 与 Trip.com。</span></figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-media">
+            <img src="16-apps-vault.jpg" alt="连接应用与密码管理箱" style="object-position: left top;" data-zoom data-title="连接应用与 1Password 密码箱" />
+            <span class="zoom-hint">放大</span>
+          </div>
+          <figcaption class="shot-cap"><strong>密码箱与本机应用</strong><span>Mac 原生备忘录/日历/提醒事项 + 1Password 安全盲填。</span></figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-media">
+            <img src="11-live-status.jpg" alt="海洋 IP 实时执行状态" style="object-position: center bottom;" data-zoom data-title="海洋 IP 实时执行状态与中断控制" />
+            <span class="zoom-hint">放大</span>
+          </div>
+          <figcaption class="shot-cap"><strong>实时状态与随时中断</strong><span>动态海豚动作配合中文进度提示，支持一键「停止」。</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 8. Engineering & Roadmap -->
+    <section id="roadmap">
+      <div class="sec-head">
+        <div class="sec-title"><h2>工程难题与适老化展望</h2></div>
+        <p class="sec-sub">诚实边界 · 下一步规划</p>
+      </div>
+      <div class="roadmap-grid">
+        <div class="roadmap-card">
+          <h3>避开机房 IP 风控</h3>
+          <p>商品比价直连真实在售接口，零验证码拿真价真图；遇到强风控或登录页面时保留现场，交由电脑或手机人工接管。</p>
+        </div>
+        <div class="roadmap-card">
+          <h3>低打扰主动智能</h3>
+          <p>后台例行巡检采用 <code>[quiet]</code> 静默策略（无变化不打扰）；支持 <code>Pages 2.0</code> 固定链接持久化活页面与版本核验。</p>
+        </div>
+        <div class="roadmap-card">
+          <h3>适老化技能示教（下一步）</h3>
+          <p>依托现有 <code>skills</code> 录制与草稿卡机制，家人演示一次「打开医保码 / 辅助挂号」，老人一句话即可复用，付款环节自动停下大字提醒。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      语指事成 · Zivora ｜ 翁浩铭 · 马泽群 · 陈孟麟 ｜ AI 应用实践结题展示
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <dialog id="lightbox">
+    <div class="lb-bar">
+      <span id="lb-title">查看原图</span>
+      <button class="lb-close" id="lb-close" type="button">关闭 (Esc)</button>
+    </div>
+    <div class="lb-img-wrap">
+      <img id="lb-img" alt="原图预览" />
+    </div>
+  </dialog>
+
+  <script>
+    const dlg = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    document.querySelectorAll('[data-zoom]').forEach(el => {
+      el.addEventListener('click', () => {
+        lbImg.src = el.currentSrc || el.src;
+        lbTitle.textContent = el.dataset.title || el.alt || '查看原图';
+        dlg.showModal();
+      });
+    });
+    document.getElementById('lb-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  </script>
+</body>
+</html>

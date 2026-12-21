@@ -1,152 +1,27 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>语指事成 · 全天候跨端个人智能助手</title>
-<style>
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0; padding: 0;
-    background: #fbfdff; color: #173156;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", "Microsoft YaHei", sans-serif;
-    line-height: 1.55;
-  }
-  .hero {
-    padding: 46px 20px 32px; text-align: center;
-    background:
-      radial-gradient(ellipse 75% 58% at 50% 0%, rgba(155, 208, 247, 0.42), transparent 72%),
-      #fbfdff;
-    border-bottom: 1px solid rgba(23,49,86,0.08);
-  }
-  .logo-badge {
-    display: inline-flex; width: 48px; height: 48px; border-radius: 14px;
-    background: linear-gradient(145deg, #2d8fd8 0%, #173156 100%);
-    color: #fff; font-size: 22px; font-weight: 700; align-items: center; justify-content: center;
-    box-shadow: 0 10px 24px -8px rgba(45,143,216,0.45); margin-bottom: 12px;
-  }
-  h1 { margin: 0; font-size: 32px; font-weight: 720; letter-spacing: -0.02em; }
-  .sub { font-size: 15px; color: #2d8fd8; font-weight: 600; margin-top: 5px; }
-  .desc { max-width: 660px; margin: 12px auto 0; font-size: 14.5px; color: #486284; }
-  .team-pills { display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-  .pill { font-size: 12.5px; padding: 5px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(23,49,86,0.12); color: #173156; }
-  .pill.link { background: #173156; color: #fff; border-color: #173156; text-decoration: none; }
-  main { max-width: 1040px; margin: 0 auto; padding: 30px 16px 64px; }
-  section { margin-bottom: 38px; }
-  .sec-title { display: flex; align-items: baseline; gap: 9px; margin-bottom: 14px; }
-  .sec-title h2 { margin: 0; font-size: 20px; font-weight: 700; }
-  .sec-title span { font-size: 10.5px; letter-spacing: 0.14em; color: #6c839e; text-transform: uppercase; }
-  .card {
-    background: #fff; border: 1px solid rgba(23,49,86,0.1); border-radius: 16px;
-    padding: 15px; box-shadow: 0 8px 24px -16px rgba(23,49,86,0.14);
-  }
-  .arch img { width: 100%; border-radius: 10px; display: block; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .feat h3 { margin: 0 0 5px; font-size: 15px; color: #173156; }
-  .feat p { margin: 0; font-size: 13px; color: #4e6682; }
-  .shot { background: #fff; border: 1px solid rgba(23,49,86,0.1); border-radius: 14px; padding: 9px; margin: 0; }
-  .shot img { width: 100%; border-radius: 9px; display: block; border: 1px solid rgba(23,49,86,0.06); }
-  .shot figcaption { margin-top: 8px; font-size: 12.5px; color: #4e6682; }
-  .shot figcaption strong { color: #173156; display: block; margin-bottom: 2px; font-size: 13.5px; }
-  .roadmap { background: linear-gradient(180deg, #f3f9ff 0%, #ffffff 100%); border: 1px solid rgba(45,143,216,0.28); border-radius: 16px; padding: 18px 20px; }
-  .roadmap ul { margin: 6px 0 0; padding-left: 18px; color: #486284; font-size: 13.5px; }
-  .roadmap li { margin-bottom: 6px; }
-  footer { text-align: center; font-size: 12.5px; color: #647b96; border-top: 1px solid rgba(23,49,86,0.08); padding: 20px 16px 34px; }
-  @media (max-width: 720px) {
-    .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    h1 { font-size: 26px; }
-  }
-</style>
-</head>
-<body>
-  <header class="hero">
-    <div class="logo-badge">语</div>
-    <h1>语指事成 · Zivora</h1>
-    <div class="sub">全天候 · 跨端个人智能助手</div>
-    <p class="desc">打通手机、个人电脑与云服务器：说一句话发起任务，智能体自主拆解并调用真实工具，过程透明可见，关键环节由人确认，结果同步回到掌心。</p>
-    <div class="team-pills">
-      <span class="pill">翁浩铭 · 马泽群 · 陈孟麟</span>
-      <a class="pill link" href="https://github.com/haomingweng3-eng/phone-work/tree/feat/grok-cards-and-fixes" target="_blank" rel="noopener">查看开源代码</a>
-    </div>
-  </header>
-
-  <main>
-    <section>
-      <div class="sec-title"><h2>三端协同技术架构</h2><span>Architecture</span></div>
-      <div class="card arch">
-        <img src="03-arch.png" alt="三端协同技术架构图" />
-      </div>
-    </section>
-
-    <section>
-      <div class="sec-title"><h2>核心特色与亮点</h2><span>Highlights</span></div>
-      <div class="grid-3">
-        <div class="card feat"><h3>手机↔电脑直传文件与远程指令</h3><p>无需坐在电脑前：手机可直接给电脑下指令，并通过 pc_bridge 双向传输文件、拉取本地文档至云端加工并回传手机。</p></div>
-        <div class="card feat"><h3>长期记忆与偏好复用</h3><p>A 对话说过的时间习惯与出行偏好，新开 B 对话自动记得并主动提醒。</p></div>
-        <div class="card feat"><h3>原生交互卡片矩阵</h3><p>天气、酒店、航班、12306 高铁、实价商品、消费拆分、周日程冲突与邮件草稿卡。</p></div>
-        <div class="card feat"><h3>原创海洋 IP 与模板市场</h3><p>16+ 原创海洋角色 + 8 种实时动作姿态，与 15 套能力模板完全解耦。</p></div>
-        <div class="card feat"><h3>群聊协作与连接应用</h3><p>支持多伙伴分工群聊，已接入 Mac 应用、网页邮箱、12306、Trip.com 等生态。</p></div>
-        <div class="card feat"><h3>密码管理箱与安全边界</h3><p>1Password 安全盲填、Token 鉴权、SSRF 拦截、敏感操作强制人工确认。</p></div>
-      </div>
-    </section>
-
-    <section>
-      <div class="sec-title"><h2>更多特色能力</h2><span>More Capabilities</span></div>
-      <div class="grid-3">
-        <div class="card feat"><h3>多伙伴群聊协作</h3><p>同一对话内协调多个专业伙伴分工执行、互相反馈并去重汇总最终成果。</p></div>
-        <div class="card feat"><h3>Pages 2.0 持久化活页面</h3><p>固定访问链接、版本历史、区块批注、待办勾选与定时刷新，不是一次性文档。</p></div>
-        <div class="card feat"><h3>[quiet] 静默主动巡检</h3><p>定时监控网页变化与日程冲突，无变化自动静默不打扰，有关键变动才提醒。</p></div>
-        <div class="card feat"><h3>Automation Scout 主动发现</h3><p>根据日常工作记录主动识别重复事务，提出可确认落地的自动化例行建议。</p></div>
-        <div class="card feat"><h3>Skills 示教与跨任务复用</h3><p>支持浏览器多步示教录制、参数槽位与手机端技能草稿卡片，为适老化复用打底。</p></div>
-        <div class="card feat"><h3>实时中文步骤与追问胶囊</h3><p>执行时动态显示中文动作（不暴露裸函数名），回复下方自动提供快捷下一步胶囊。</p></div>
-      </div>
-    </section>
-
-    <section>
-      <div class="sec-title"><h2>实拍演示：手机与电脑直传文件 &amp; 远程指令</h2><span>Live Video Demo</span></div>
-      <div class="card" style="text-align:center;">
-        <video src="demo-sync.mp4" controls playsinline preload="metadata" style="width:100%;max-height:520px;border-radius:12px;background:#0e0e10;display:block;margin:0 auto;"></video>
-        <p style="margin:10px 0 0;font-size:13px;color:#4e6682;">无需坐在电脑前：手机端可直接向电脑下达指令，并实现双向文件传输与成果回传。</p>
-      </div>
-    </section>
-
-    <section>
-      <div class="sec-title"><h2>100% 真实软件运行截图</h2><span>Real Captures</span></div>
-      <div class="grid-2">
-        <figure class="shot"><img src="20-real-schedule.jpg" alt="真实周日程冲突卡" /><figcaption><strong>原生内嵌周日程卡（实测）</strong>全部/一–日筛选，自动高亮周一 40 分钟重叠冲突</figcaption></figure>
-        <figure class="shot"><img src="21-real-email.jpg" alt="真实邮件草稿审批卡" /><figcaption><strong>原生邮件草稿审批卡（实测）</strong>发件/收件/抄送/正文完整呈现，确认前绝不自动发送</figcaption></figure>
-        <figure class="shot"><img src="22-real-spending.jpg" alt="真实消费拆分卡" /><figcaption><strong>原生消费拆分卡（实测）</strong>¥643.00 环形图自动归类，一眼突出最高支出项</figcaption></figure>
-        <figure class="shot"><img src="23-real-scout-pages.jpg" alt="Automation Scout 主动发现与 Pages 2.0" /><figcaption><strong>Automation Scout &amp; Pages 2.0（实测）</strong>结合真实日程与待办主动建议定时任务，无变化静默不打扰</figcaption></figure>
-        <figure class="shot"><img src="24-real-multi-bot.jpg" alt="跨伙伴协作与跨会话记忆检索" /><figcaption><strong>多伙伴协作与跨会话检索（实测）</strong>旅游助手直接读取科研伙伴历史、论文追踪页与例行刷新记录</figcaption></figure>
-        <figure class="shot"><img src="25-real-routine.jpg" alt="例行任务持续追踪与权限边界" /><figcaption><strong>例行任务自动核验（实测）</strong>定时复查 arXiv 与 GitHub 进展，严守只读权限边界不乱改页面</figcaption></figure>
-        <figure class="shot"><img src="08-ocean-ip.jpg" alt="原创海洋 IP 创建器" /><figcaption><strong>原创海洋 IP 创建器</strong>16+ 角色 · 身体/眼睛配色 · 表情与动作定制</figcaption></figure>
-        <figure class="shot"><img src="19-templates.png" alt="模板市场" /><figcaption><strong>15 套模板市场（外观与能力解耦）</strong>科研、日程、比价、出行伙伴一键克隆复用</figcaption></figure>
-        <figure class="shot"><img src="17-mem-mobile.png" alt="长期记忆跨对话复用-手机端" /><figcaption><strong>长期记忆跨对话复用（手机端）</strong>从历史对话归纳出行偏好，在新场景主动采用</figcaption></figure>
-        <figure class="shot"><img src="18-mem-desktop.png" alt="长期记忆跨对话复用-电脑端" /><figcaption><strong>长期记忆跨对话复用（电脑端同步）</strong>双端实时看到同一个结果与偏好依据</figcaption></figure>
-        <figure class="shot"><img src="15-apps-grid.jpg" alt="已连接应用生态" /><figcaption><strong>9 大已连接应用生态</strong>浏览器、日历、邮箱、巡检、文件解析、12306 与 Trip.com</figcaption></figure>
-        <figure class="shot"><img src="16-apps-vault.jpg" alt="连接应用与密码管理器" /><figcaption><strong>连接应用与密码管理箱</strong>Mac 原生应用、1Password 安全盲填、9 项已连接工具</figcaption></figure>
-        <figure class="shot"><img src="09-weather.jpg" alt="原生天气卡" /><figcaption><strong>原生天气卡</strong>实时温度、逐小时变化与多日降水概率预警</figcaption></figure>
-        <figure class="shot"><img src="10-hotels.jpg" alt="原生酒店对比卡" /><figcaption><strong>原生酒店对比卡</strong>真实酒店照片、含税报价、评分横向对比</figcaption></figure>
-        <figure class="shot"><img src="12-flights.jpg" alt="原生航班对比卡" /><figcaption><strong>原生航班对比卡</strong>直飞时刻、航司标识、低价高亮与预订跳转</figcaption></figure>
-        <figure class="shot"><img src="13-flights-days.jpg" alt="多日航班价格对比" /><figcaption><strong>多日航班最低价对比</strong>自动汇总跨日期低价，辅助改期决策</figcaption></figure>
-        <figure class="shot"><img src="14-shopping.jpg" alt="苏宁实价商品卡" /><figcaption><strong>实价商品卡（零风控 + 诚实纠偏）</strong>苏宁实价主图；型号不存在时主动提示，绝不瞎编</figcaption></figure>
-        <figure class="shot"><img src="11-live-status.jpg" alt="实时执行状态与中断" /><figcaption><strong>海洋 IP 实时执行状态与中断控制</strong>显示当前动作与海豚动画，支持随时点击「停止」</figcaption></figure>
-      </div>
-    </section>
-
-    <section>
-      <div class="sec-title"><h2>工程难题与适老化展望</h2><span>Engineering &amp; Roadmap</span></div>
-      <div class="roadmap">
-        <ul>
-          <li><strong>避开机房 IP 风控</strong>：购物对比直连真实在售接口，零验证码拿真价真图；强登录页面保留现场交由本机/手机人工接管。</li>
-          <li><strong>低打扰主动智能</strong>：后台例行巡检采用 <code>[quiet]</code> 静默策略（无变化不打扰）；支持 <code>Pages 2.0</code> 持久化活页面。</li>
-          <li><strong>适老化技能录制（下一步）</strong>：依托现有 <code>skills</code> 录制表与草稿卡机制，借鉴「确定性宏回放 + 大模型异常接管」思路——家人演示一次<strong>打开医保码 / 辅助挂号</strong>，老人一句话即可触发，付款与身份核验自动停下大字提醒。</li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer>语指事成 · Zivora ｜ 翁浩铭 · 马泽群 · 陈孟麟 ｜ AI 应用实践结题展示</footer>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>语指事成 · 全天候跨端个人智能助手</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:75px}body{margin:0;background:#f6fbff;color:#112e57;font:16px/1.65 system-ui,"PingFang SC",sans-serif}main,header,nav{max-width:1080px;margin:auto}header{display:grid;grid-template-columns:55% 1fr;align-items:center;background:white}header>img{width:100%;display:block}aside{padding:24px 8%}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.2vw,33px);line-height:1.42}p{color:#415d77;margin-top:8px}a{color:#126da4;text-decoration:none}aside a{display:inline-block;background:#115984;color:white;padding:8px 21px;margin-top:18px;border-radius:30px}nav{display:flex;position:sticky;top:0;z-index:2;background:#fffffff5;overflow:auto;border-bottom:1px solid #d9e9f2;justify-content:space-evenly}nav a{padding:13px 10px;white-space:nowrap;font-size:15px}nav a:hover,nav .on{color:#07355e;box-shadow:inset 0 -3px #2c99da}main{padding:0 18px 50px}section{margin-top:38px}h2{font-size:26px;letter-spacing:.5px;line-height:1.4}section>p{margin:7px 0 18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}button{font:inherit;color:inherit;border:0;cursor:pointer}.shot{background:white;display:block;text-align:left;padding:0;width:100%;border:1px solid #dce8ef;border-radius:16px;overflow:hidden;align-self:start}.shot img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#f2f6fa}.shot:hover{border-color:#76c2eb}.text{padding:14px 18px 18px}.text p{margin:3px 0 0}h3{font-size:19px}dialog{border:0;padding:0;max-width:98vw;max-height:96vh;background:transparent}dialog::backdrop{background:#071829ed}dialog img{display:block;max-width:96vw;max-height:90vh;object-fit:contain;margin:auto}dialog button{position:fixed;right:10px;top:10px;background:#133354;color:white;border-radius:30px;padding:5px 15px}video{width:100%;max-height:60vh;border-radius:15px;background:#091323}footer{text-align:center;margin-top:35px;color:#455e78;font-size:14px}summary{cursor:pointer;padding:16px;background:white;border-radius:12px;margin:14px 0;font-weight:bold}details .shot img{max-height:none}.roles{display:flex;gap:22px}.roles p{flex:1}.roles b{display:block;color:#0f5b91}
+@media(max-width:720px){header,.grid,.roles{display:block}aside{padding:18px 20px 22px}aside a{margin-top:12px}nav{justify-content:flex-start}nav a{font-size:14px;padding:12px 11px}.shot{margin:0 0 18px}.shot img{max-height:370px}section{margin-top:29px}h2{font-size:23px}.roles b{display:inline;margin-right:8px}.roles p{margin:8px 0}dialog img{max-height:none}main{padding:0 15px 25px}}
+html{scroll-padding-top:64px}body{background:linear-gradient(#d8f4ff, #f5fafd 620px,#f7fbfd)}header{background:linear-gradient(105deg,#eafaff,#fff);overflow:hidden}header>img{mask-image:linear-gradient(90deg,black 88%,transparent)}nav{box-shadow:0 5px 18px #133e5810}h2{padding-left:14px;border-left:5px solid #299dd4}summary{color:#145a81;background:#fff;border:1px solid #dbeaf3}.roles{margin-top:14px;gap:14px}.roles p{margin:0;background:white;border:1px solid #dbeaf3;padding:15px 18px;border-radius:14px}.roles p:nth-child(2){background:#e8f6ff;border-color:#9ccfec}.roles b{font-size:18px}.extra{padding:0 18px}.extra h3{margin-top:18px}footer{background:linear-gradient(white,#ffffffcd),url(ocean-assets/bd8ac49c09dd.webp) center bottom/100% auto;padding:26px 0 44px;border-radius:18px}
+@media(max-width:720px){header>img{mask-image:none}aside{text-align:center;padding:14px 20px 20px}aside h1{font-size:20px}aside h1 br{display:block}aside h1 br:after{content:"，"}aside p{font-size:16px}.roles p{margin:7px 0;padding:11px 13px}.roles b{font-size:16px}nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}nav a{padding:7px 0}html{scroll-padding-top:86px}#system{margin-top:18px}}
+</style><style>
+#top{display:block;max-width:none;position:relative;text-align:center;background:linear-gradient(180deg,#e3f7ff,#fff 72%);isolation:isolate;overflow:hidden;padding:clamp(36px,5vw,65px) 12px 21px}
+#top:before,#top:after{position:absolute;content:"";inset:0;z-index:-1;background:url(ocean-assets/bd8ac49c09dd.webp) top center/100% 700px no-repeat;mask-image:linear-gradient(#000, transparent 21%);-webkit-mask-image:linear-gradient(#000,transparent 21%)}
+#top:after{mask-image:linear-gradient(90deg,#000,transparent 18%,transparent 82%,#000);-webkit-mask-image:linear-gradient(90deg,#000,transparent 18%,transparent 82%,#000);height:100%;background:linear-gradient(transparent,white 97%),url(ocean-assets/bd8ac49c09dd.webp) top center/100% 880px}
+#top h1{margin:auto;width:min(360px,55vw);position:relative;line-height:1}
+#top svg{width:100%;display:block;mix-blend-mode:multiply}
+#top svg:not(.orca){mask-image:linear-gradient(transparent,black 9%,black 88%,transparent),linear-gradient(90deg,transparent,black 6%,black 94%,transparent);mask-composite:intersect}#top .orca{position:absolute;width:47%;left:-47%;top:0}
+#top h1 span{font-size:clamp(16px,3.5vw,23px);letter-spacing:.08em;line-height:1.5;display:block;font-weight:500;color:#14375c}
+#top .team{font-size:clamp(14px,2.2vw,16px);color:#3b5874;letter-spacing:.08em;margin:7px 0 0}
+#top .pitch{font-size:17px;margin:18px auto 0;color:#254869}
+#top .watch{position:absolute;right:max(8%,calc(50% - 437px));top:40%;background:#fff9;border:1px solid #a8d6eb;padding:7px 17px;border-radius:30px;font-size:16px}
+#top .watch:hover{background:white}#top .watch:before{content:"▶";margin-right:6px;font-size:.78em}
+@media(max-width:760px){#top{padding:33px 8px 14px}#top:before{background-size:100% 370px}#top:after{background-size:100% 100%,100% 780px}#top .watch{display:none}#top h1{width:52vw;max-width:273px}#top .orca{width:38%;left:-39%;top:9%}#top .pitch{font-size:16px;line-height:1.6;margin-top:12px;text-wrap:balance}#top .pitch span{display:block}#top h1 span{font-size:clamp(14px,4.15vw,21px);letter-spacing:.035em;white-space:nowrap}}
+.arch{margin-top:18px}.arch img{height:auto;max-height:none}.arch .text{display:none}.shot img{max-height:none}.grid{align-items:start}#link .shot img[src^="17"]{max-height:500px}#top .pitch{font-size:16px}@media(max-width:720px){.shot img{max-height:none}.arch .text{display:block;padding:7px 14px}.arch .text h3{display:none}.arch .text p{font-size:14px;margin:0}#top .pitch span{font-size:15px}} </style>
+<header id="top"><h1 aria-label="语指事成 · 全天候跨端个人智能助手">
+<svg class="orca" viewBox="0 0 151 116" aria-hidden="true"><defs><clipPath id="fin"><path d="M53 10 Q68 3 85 22 C121 18 143 42 139 76 Q132 92 78 89 Q61 119 53 96 L46 100 L32 91 L33 87 Q8 81 12 64 L24 62 Q28 37 45 53 L53 40 L60 30Z"/></clipPath></defs><image href="ocean-assets/bd8ac49c09dd.webp" x="-339" y="-36" height="461" width="824" clip-path="url(#fin)"/></svg>
+<svg viewBox="0 0 305 80" aria-hidden="true"><defs><radialGradient id="fade"><stop offset=".85" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="soft"><rect width="305" height="80" fill="white"/></mask></defs><image href="ocean-assets/bd8ac49c09dd.webp" x="-218" y="-161" width="742" height="415" mask="url(#soft)"/></svg>
+<span>全天候跨端个人智能助手</span></h1>
+<p class="team">翁浩铭　 马泽群　 陈孟麟</p>
+<p class="pitch">手机发起任务，云端持续执行。<span>换到电脑，仍能查看进度、接管操作和核对结果。</span></p>
+<a class="watch" href="#demo">实机演示</a></header>
+<nav><a href="#system">三端架构</a><a href="#bots">伙伴与模板</a><a href="#link">协作与连接</a><a href="#cards">交互与出行</a><a href="#auto">持续跟进</a><a href="#native">实机演示</a></nav><main><section id=system><h2>三端协同架构</h2><div class=roles><p><b>手机端</b>发起任务、调用原生应用，确认和接收结果。</p><p><b>云端智能体</b>规划步骤、调度工具，持续跟进任务。</p><p><b>个人电脑</b>连接本地文件，查看运行记录，按需接管。</p></div><div class="arch"><button class=shot><img loading=lazy alt="三端协同架构" src="ocean-assets/23e9f3dae27b.png"><div class=text><h3>三端协同架构</h3><p>点击查看原图，可双指放大。</p></div></button></div></section><section id="bots"><h2>伙伴与模板</h2><p>角色外观和任务能力可以分别设置。点击任意截图查看原图。</p><div class=grid><button class=shot><img loading=lazy alt="原创海洋角色" src="ocean-assets/890781d51821.jpg"><div class=text><h3>原创海洋角色</h3><p>选择小虎鲸、扇贝等角色，自定义身体、眼睛的颜色和动作。</p></div></button><button class=shot><img loading=lazy alt="15 套任务模板" src="ocean-assets/cfd3b4678c3a.png"><div class=text><h3>15 套任务模板</h3><p>从模板市场复用科研、日程、出行等伙伴的工作方式。</p></div></button></div></section><section id="link"><h2>多伙伴协作与记忆</h2><p>群聊支持多位伙伴分工。单独对话时，也可以请一个伙伴找回另一个伙伴的工作记录。</p><div class=grid><button class=shot><img loading=lazy alt="跨伙伴检索" src="ocean-assets/575795f45840.jpg"><div class=text><h3>跨伙伴检索</h3><p>旅游助手找到了科研伙伴跟踪的两篇论文、追踪页和两次复查记录。</p></div></button><button class=shot><img loading=lazy alt="从日常安排中发现重复任务" src="ocean-assets/323cb5182152.jpg"><div class=text><h3>从日常安排中发现重复任务</h3><p>助手建议每天检查次日的课程冲突，先列出频率和提醒条件，等待用户选择。</p></div></button><button class=shot><img loading=lazy alt="手机端记录偏好" src="ocean-assets/9c974c1af899.png"><div class=text><h3>手机端记录偏好</h3><p>新对话可以参考先前交流中留下的偏好。</p></div></button><button class=shot><img loading=lazy alt="电脑端继续对话" src="ocean-assets/1ec5c87fcabb.png"><div class=text><h3>电脑端继续对话</h3><p>切换设备后可以查看同一段对话，继续补充要求。</p></div></button></div></section><section id="apps"><h2>连接应用，管理授权</h2><p>在一个入口查看当前可用的应用和工具。</p><div class=grid><button class=shot><img loading=lazy alt="9 项已连接工具" src="ocean-assets/a7a109426f6c.jpg"><div class=text><h3>9 项已连接工具</h3><p>浏览器、日历、邮箱、文件解析、天气、12306 和 Trip.com 等按需调用。</p></div></button><button class=shot><img loading=lazy alt="密码箱与本机应用" src="ocean-assets/f0f7839b2a0d.jpg"><div class=text><h3>密码箱与本机应用</h3><p>可以从连接面板选择 1Password，管理登录凭据。</p></div></button></div></section><section id="cards"><h2>原生交互卡片</h2><p>按日期筛选日程、确认邮件草稿，或展开航班详情。价格和日期均为当次演示记录。</p><div class=grid><button class=shot><img loading=lazy alt="周一有 40 分钟冲突" src="ocean-assets/15b764f6b9cd.jpg"><div class=text><h3>周一有 40 分钟冲突</h3><p>图形学课到 09:40 结束，组会在 09:00 开始。两项安排同时标出冲突。</p></div></button><button class=shot><img loading=lazy alt="发送前核对邮件" src="ocean-assets/a759daa5621b.jpg"><div class=text><h3>发送前核对邮件</h3><p>确认收件人、主题和正文后再发送，也可以先修改草稿。</p></div></button><button class=shot><img loading=lazy alt="商品比价与品牌核对" src="ocean-assets/e1b4ce308c36.jpg"><div class=text><h3>商品比价与品牌核对</h3><p>搜索结果与指定品牌不一致时，助手提示核对型号。</p></div></button><button class=shot><img loading=lazy alt="本周消费拆分" src="ocean-assets/4849f6718fdb.jpg"><div class=text><h3>本周消费拆分</h3><p>总支出 643 元，其中餐饮 420 元，约占 65%。</p></div></button></div></section><section id="travel"><h2>从查天气到选航班</h2><p>以青岛到上海的行程为例，对照天气、住宿和不同日期的航班报价。</p><div class=grid><button class=shot><img loading=lazy alt="天气预报" src="ocean-assets/09d7cd303407.jpg"><div class=text><h3>天气预报</h3><p>按小时查看温度和降水概率。</p></div></button><button class=shot><img loading=lazy alt="酒店横向比较" src="ocean-assets/ca8160c72bb7.jpg"><div class=text><h3>酒店横向比较</h3><p>对照照片、每晚房价和评分。</p></div></button><button class=shot><img loading=lazy alt="航班详情" src="ocean-assets/150ff61dfd2c.jpg"><div class=text><h3>航班详情</h3><p>查看直飞时刻、航司和票价。</p></div></button><button class=shot><img loading=lazy alt="跨日期比价" src="ocean-assets/a3e5d345d249.jpg"><div class=text><h3>跨日期比价</h3><p>比较不同日期的最低票价，再决定是否改期。</p></div></button></div></section><section id="auto"><h2>持续跟进与人工接管</h2><p>设置例行任务后，助手按计划复查。没有变化时可以保持静默。</p><div class=grid><button class=shot><img loading=lazy alt="定期复查论文与代码仓库" src="ocean-assets/aee89d8a2f72.jpg"><div class=text><h3>定期复查论文与代码仓库</h3><p>本次任务只有读取权限。助手报告了核查结果，追踪页仍保留在第 2 版。</p></div></button><button class=shot><img loading=lazy alt="查看执行状态" src="ocean-assets/671b9bf4ee8c.jpg"><div class=text><h3>查看执行状态</h3><p>在查询航班时查看当前动作，也可以点击停止。</p></div></button></div></section><details><summary>还有哪些工作可以长期保留？</summary><div class=extra><h3>持续更新的项目页</h3><p>论文追踪、复习计划可以保存在固定链接里。打开同一页查看版本历史、批注和待办事项。</p><h3>可复用的操作步骤</h3><p>把浏览器里演示过的步骤保存成技能，下次替换日期、关键词等参数，再次调用。</p><h3>下一步 · 适老化辅助</h3><p>计划让家人先演示常用的挂号流程。涉及身份核验或付款时，由本人确认。</p></div></details><section id="native"><h2>从 i山大课表到系统闹钟</h2><p>12 月 17 日有两节课。对照课表和手机时钟，可以核对两条闹钟的时间与课程名称。</p><div class=grid><button class=shot><img alt="手机读取课表" loading=lazy src="ocean-assets/129f544ad232.png"><div class=text><h3>读取当天课表</h3><p>大数据管理与分析在 08:00 开课，神经网络与深度学习在 19:00 开课。</p></div></button><button class=shot><img alt="系统时钟" loading=lazy src="ocean-assets/e0235a9b3974.png"><div class=text><h3>写入手机系统时钟</h3><p>两条闹钟均已开启，用户可以在时钟应用里直接修改。</p></div></button></div></section><section id=demo><h2>实机演示 · 远程取回电脑文件</h2><p>实机演示展示了手机远程发出指令、电脑读取文件和结果回传。</p><video controls playsinline webkit-playsinline preload=metadata src="ocean-assets/06cb5d3e167f.mp4"></video></section><footer>语指事成　·　翁浩铭　马泽群　陈孟麟<br><a href="#top">回到顶部</a></footer></main><dialog><img alt=""><button>关闭</button></dialog><script>const d=document.querySelector('dialog');document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{d.firstChild.src=b.firstChild.src;d.firstChild.alt=b.firstChild.alt;d.showModal();d.scrollTop=0});d.onclick=()=>d.close();const nav=[...document.querySelectorAll('nav a')];function update(){let c=nav.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();nav.forEach(a=>a.classList.toggle('on',a===c))}window.addEventListener('scroll',update);update()</script></html>
